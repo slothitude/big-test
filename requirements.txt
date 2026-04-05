@@ -1,0 +1,26 @@
+# lm-memory-book-test requirements
+# Install: pip install -r requirements.txt
+#
+# IMPORTANT: transformers must be the pinned BitNet fork
+# BitNet uses custom model code not yet in mainline transformers
+
+# Core — pinned BitNet-compatible transformers fork
+git+https://github.com/huggingface/transformers.git@096f25ae1f501a084d8ff2dcaf25fbc2bd60eba4
+
+# Fine-tuning
+peft>=0.10
+datasets>=2.19
+accelerate>=0.28
+
+# PyTorch — CPU build (no CUDA required for ROG Ally)
+# For ROCm (AMD RDNA3 iGPU on Linux), replace with:
+# pip install torch --index-url https://download.pytorch.org/whl/rocm6.1
+torch>=2.2
+
+# Model download
+huggingface_hub>=0.22
+
+# Build tools (for bitnet.cpp)
+# cmake>=3.22 and clang>=18 must be installed separately:
+#   Windows: Visual Studio 2022 with C++ workload
+#   Linux:   sudo apt install cmake clang-18
